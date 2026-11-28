@@ -1,0 +1,109 @@
+---
+layout: page
+title: "单片机"
+description: "单片机课程 · 实验资料与代码"
+header-img: "img/home-bg.jpg"
+in-course-nav: true
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/css/courses.css">
+
+<div class="course-header">
+  <h1>单片机 · 课程资料</h1>
+  <p class="course-desc">
+    3 份同级实验资料：独立/矩阵按键、共阳极数码管动态显示、数码管驱动代码。按实验主题分组收纳，PDF 原件已保留。
+  </p>
+  <a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a>
+  <div class="course-meta-bar">
+    <span class="meta-chip">实验资料 <b>3</b> 份</span>
+    <span class="meta-chip">主题：按键 / 数码管 / 驱动代码</span>
+  </div>
+</div>
+
+<h2 class="course-section-title">知识点总结</h2>
+
+<div class="summary-card">
+  <h3>实验一 · 独立按键与矩阵按键</h3>
+  <ul>
+    <li><strong>独立按键</strong>：板子上 4 个按键对应不同功能，跳帽需接在 2-3 角；键盘也有点亮/熄灭概念，<strong>低电平熄灭、高电平输出</strong>。</li>
+    <li>二进制判断：<strong>0 表示点亮、1 表示熄灭</strong>。</li>
+    <li>按键扫描要点：检测按下 → 延时消抖（如 <code>DelayK(100)</code>）→ 等待松开 → 执行动作。</li>
+    <li>实际表现：长按按键 LED 点亮，松手熄灭。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>实验二 · 共阳极数码管与动态显示</h3>
+  <ul>
+    <li>4 个数码管分别对应 COM1–COM4；若直接连接会占用大量 IO 端口。</li>
+    <li><strong>动态显示原理</strong>：看起来同时亮，实际每次只点亮一个，利用<strong>视觉残留</strong>实现；HC573 是锁存器。</li>
+    <li>断码值可重复使用（如显示年月日时），共阳极 0–9、A–H 共 18 个断码。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>实验三 · 数码管驱动代码</h3>
+  <ul>
+    <li><strong>共阳极断码表</strong>：<span class="formula">0xc0,0xf9,0xa4,0xb0,0x99,0x92,0x82,0xf8,0x80,0x90,0x88,0x80,0xc6,0xc0,0x86,0x8e,0xbf,0x7f</span>（0–9 及 A–H）。</li>
+    <li><strong>138 译码器</strong>：引脚输出低电平，用"与"逻辑 <code>&</code> 和"或"逻辑 <code>|</code> 组合，如 <code>P2 = (P2 &amp; 0x1f) | 0x80</code>。</li>
+    <li>片选通过 case 分支（case 4/5/6/7 对应不同数码管位）实现位选。</li>
+  </ul>
+</div>
+
+<h2 class="course-section-title">实验资料（可折叠）</h2>
+<button class="expand-all" onclick="document.querySelectorAll('#folders-mcu details').forEach(function(d){d.open=!d.open})">展开 / 收起全部</button>
+
+<div id="folders-mcu">
+  <details class="folder" open>
+    <summary>实验一 · 独立按键与矩阵按键 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">11.18 矩阵-独立按键</div>
+          <div class="doc-desc">按键电平判断、跳帽接法、延时消抖与按键扫描代码</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/matrix-independent-key.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/matrix-independent-key.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>实验二 · 动态共阳极数码管 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">动态-共阳极数码管</div>
+          <div class="doc-desc">数码管连接改进、视觉残留原理、HC573 锁存器、年月日设计目标</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/dynamic-common-anode-display.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/dynamic-common-anode-display.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>实验三 · 共阳数码管代码部分 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">共阳数码管代码部分</div>
+          <div class="doc-desc">18 个断码表、138 译码器位选、P2 与/或逻辑代码</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/common-anode-code.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/common-anode-code.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<p style="margin-top:30px;"><a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a></p>

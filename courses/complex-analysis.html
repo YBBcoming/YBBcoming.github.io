@@ -1,0 +1,157 @@
+---
+layout: page
+title: "复变函数"
+description: "复变函数课程 · 章节总结与作业资料"
+header-img: "img/home-bg.jpg"
+in-course-nav: true
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/css/courses.css">
+
+<div class="course-header">
+  <h1>复变函数 · 课程资料</h1>
+  <p class="course-desc">
+    按作业次数整理的 4 份章节总结 + 1 份学习通全部作业原题与解析，聚焦"解析性、柯西积分、复合回路、级数敛散"主线。
+  </p>
+  <a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a>
+  <div class="course-meta-bar">
+    <span class="meta-chip">章节总结 <b>4</b> 份</span>
+    <span class="meta-chip">作业原题 <b>1</b> 份</span>
+    <span class="meta-chip">覆盖第 <b>3–6</b> 次作业</span>
+  </div>
+</div>
+
+<h2 class="course-section-title">知识点总结</h2>
+
+<div class="summary-card">
+  <h3>第三次作业 · 解析、奇点与柯西-黎曼方程</h3>
+  <ul>
+    <li><strong>解析</strong>：f(z) 在 z₀ 的某邻域内处处可导 ⇒ f(z) 在 z₀ 解析（单点可导 ≠ 解析）。</li>
+    <li><strong>奇点</strong>：分母为 0 的点；如 sin(iz)=0 ⇒ iz=kπ ⇒ z=ikπ。</li>
+    <li><strong>共轭的解析性</strong>：f(z) 解析时其共轭一般不解析，仅当 f(z) 为常数时共轭才解析。</li>
+    <li><strong>柯西-黎曼方程</strong>：<span class="formula">∂u/∂x = ∂v/∂y ， ∂u/∂y = −∂v/∂x</span>。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第四次作业 · 柯西积分公式</h3>
+  <ul>
+    <li><strong>柯西积分公式</strong>：<span class="formula">∮ f(z)/(z−z₀) dz = 2πi·f(z₀)</span>，关键看 z₀ 是否在闭曲线 C 内部；在外部则积分为 0。</li>
+    <li><strong>高阶导数公式</strong>：<span class="formula">∮ f(z)/(z−z₀)^(n+1) dz = 2πi/(n!)·f⁽ⁿ⁾(z₀)</span>。</li>
+    <li><strong>积分方向</strong>：C⁻ 表示反向曲线，反向积分变号。</li>
+    <li>分母不是 z 时先通过乘除化为 (z−z₀) 形式；积分区域决定积分是否有值。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第五次作业 · 复合回路定理</h3>
+  <ul>
+    <li><strong>复合回路定理</strong>：外曲线积分等于各内曲线（取正向）积分之和。</li>
+    <li><strong>三角化简</strong>：cos(it) = cosh t，sin(it) = i·sinh t。</li>
+    <li>判断 cos z 的零点是否落在积分区域（如 |z|=1）内，决定积分结果是否为 0。</li>
+    <li>求解 f(z) 时，z 取不同值要区分其是否在积分范围内。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第六次作业 · 复数项级数</h3>
+  <ul>
+    <li><strong>p 级数</strong>：<span class="formula">∑1/nᵖ，p&gt;1 收敛；p≤1 发散</span>（p=1 为调和级数，发散）。</li>
+    <li><strong>巴塞尔问题</strong>：平方倒数和 ∑1/n² = π²/6，收敛。</li>
+    <li><strong>绝对/条件收敛</strong>：原级数收敛但取绝对值后发散（如交错调和级数）称为条件收敛。</li>
+    <li><strong>莱布尼茨判别法</strong>：交错级数 ∑(−1)ⁿuₙ 满足 uₙ₊₁&lt;uₙ 且 lim uₙ=0，则收敛；注意 |iⁿ|=1。</li>
+  </ul>
+</div>
+
+<h2 class="course-section-title">章节总结（可折叠）</h2>
+<button class="expand-all" onclick="document.querySelectorAll('#folders-ca details').forEach(function(d){d.open=!d.open})">展开 / 收起全部</button>
+
+<div id="folders-ca">
+  <details class="folder" open>
+    <summary>第三次作业 · 解析与奇点 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">复变复习（对应第三次作业）</div>
+          <div class="doc-desc">解析定义、奇点、共轭解析性、柯西-黎曼方程</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw3-analytic-singularity.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw3-analytic-singularity.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第四次作业 · 柯西积分公式 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">复变复习（对应第四次作业）</div>
+          <div class="doc-desc">柯西公式、高阶导数、积分方向、奇点与积分区域</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw4-cauchy-integral.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw4-cauchy-integral.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第五次作业 · 复合回路定理 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">复变复习（对应第五次作业）</div>
+          <div class="doc-desc">高阶导数、复合回路定理、cos/sin 化简、奇点判断</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw5-composite-contour.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw5-composite-contour.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第六次作业 · 复数项级数 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">复变复习（对应第六次作业）</div>
+          <div class="doc-desc">p 级数、调和级数、绝对/条件收敛、莱布尼茨判别法</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw6-series.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/hw6-series.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>学习通作业原题与解析（全部） <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="tip-bar">这份 PDF 从"第三次作业（第三章 复变函数积分）"起按次组织，含每题解析与答案。</div>
+      <div class="doc-item">
+        <div class="doc-icon">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">复变函数复习（学习通 · 原题 + 解析）</div>
+          <div class="doc-desc">37 页 · 选择题原题、逐题解析与答案</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/all-homeworks-questions.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/complex-analysis/all-homeworks-questions.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<p style="margin-top:30px;"><a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a></p>

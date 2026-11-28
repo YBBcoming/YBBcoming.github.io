@@ -1,0 +1,248 @@
+---
+layout: page
+title: "电路分析"
+description: "电路分析课程 · 章节总结与作业资料"
+header-img: "img/home-bg.jpg"
+in-course-nav: true
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/css/courses.css">
+
+<div class="course-header">
+  <h1>电路分析 · 课程资料</h1>
+  <p class="course-desc">
+    按作业次数整理的 8 份章节总结 + 1 份学习通全部作业原题与解析。先看总结掌握要点，再做原题巩固。所有 PDF 原件已保留。
+  </p>
+  <a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a>
+  <div class="course-meta-bar">
+    <span class="meta-chip">章节总结 <b>8</b> 份</span>
+    <span class="meta-chip">作业原题 <b>1</b> 份</span>
+    <span class="meta-chip">覆盖第 <b>2–7</b> 章 / 第 <b>3–10</b> 次作业</span>
+  </div>
+</div>
+
+<h2 class="course-section-title">知识点总结</h2>
+
+<div class="summary-card">
+  <h3>第 2 章 · 等效变换（第三次作业）</h3>
+  <ul>
+    <li><strong>同类等效</strong>：多个电流源并联 → 代数相加的一个电流源；多个电压源串联 → 代数相加的一个电压源；同值电压源并联/同值电流源串联仍为自身。</li>
+    <li><strong>异类变换</strong>：实际电压源（电压源串电阻）↔ 实际电流源（电流源并电阻），转换时 <code>is</code> 方向由电压负极指向正极，<strong>仅对外等效</strong>。</li>
+    <li>电压源并联电阻 → 对外等效为电压源本身；电流源串联电阻 → 对外等效为电流源本身。</li>
+    <li>电压源串/并联电流源：等效时极性、方向都不用改变；电流源并联电阻转成电压源时<strong>极性要变</strong>（电流流入负极、流出正极）。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第 3 章 · 电路求解法（第四次作业）</h3>
+  <ul>
+    <li><strong>三种基本方法</strong>：支路电流法、回路电流法、节点电压法。</li>
+    <li><strong>节点电压法</strong>：自动满足 KVL；自电导恒为正、互电导恒为负；电压源负极接参考节点可使正极节点电压已知，少一个未知数；无伴受控电压源需增设电流未知量并补方程。</li>
+    <li><strong>回路电流法</strong>：自动满足 KCL；自电阻恒为正、互电阻正负视情况；无伴电流源可让回路单独套住它使回路电流等于源电流。</li>
+    <li><strong>网孔电流法</strong>：仅限平面电路，顺时针时自电阻为正、互电阻为负。</li>
+    <li><strong>方程数量</strong>：n 个节点 b 条支路 → KCL 方程 n−1 个，KVL 方程 b−n+1 个。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第 4 章 · 电路定理（第五次作业）</h3>
+  <ul>
+    <li><strong>戴维南定理</strong>：等效为开路电压 Uoc 串联 Req；<strong>诺顿定理</strong>：等效为短路电流 Isc 并联 Req；两者关系 Uoc = Isc · Req。</li>
+    <li><strong>最大功率传输</strong>：当 RL = Req 时负载功率最大，<span class="formula">P = Uoc² / (4Req) = Isc² · Req / 4</span>（注意此时传输效率不一定为 50%）。</li>
+    <li><strong>叠加定理</strong>：仅适用于线性电路，只能求电压和电流，<strong>不能算功率</strong>；受控源要保留。</li>
+    <li>求 Req：含受控源时需独立源置零 + 外加电源（列 KCL/KVL）；仅含独立源+电阻时可直接开路短路求 Uoc、Isc。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第 5 章 · 时域基础（第六次作业）</h3>
+  <ul>
+    <li><strong>储能公式</strong>：<span class="formula">Wc = ½·C·uc² ，Wl = ½·L·il²</span>（平方作用在电压 u 和电流 i 上）。</li>
+    <li><strong>换路定则</strong>：电容电压、电感电流不能突变，<span class="formula">uc(0+) = uc(0−) ， il(0+) = il(0−)</span>。</li>
+    <li>注意电容极性方向须与电源正极对应，否则取负号。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第 5 章 · 一阶动态电路（第七次作业）</h3>
+  <ul>
+    <li><strong>三要素法</strong>：<span class="formula">f(t) = f(∞) + [f(0+) − f(∞)]·e^(−t/τ)</span>，只适用于一阶直流电路，可求电压也可求电流。</li>
+    <li><strong>时间常数</strong>：仅电容 τ = RC，仅电感 τ = L/R；求 τ 本质是求独立源置零后的等效电阻 Req。</li>
+    <li><strong>独立源置零</strong>：电压源→短路，电流源→开路；稳态图中电容断路、电感短路（稳态与求 Req 场景不同，勿混）。</li>
+    <li><strong>微分关系</strong>：<span class="formula">ic = C·duc/dt ， ul = L·dil/dt</span>（注意单位不同：一个电压除以时间，一个电流除以时间）。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第 6 章 · 正弦稳态（第八、九次作业）</h3>
+  <ul>
+    <li><strong>复数两种形式</strong>：实部虚部形式（适合加减）、极坐标形式 A∠φ（适合乘除）；乘法模相乘角相加，除法模相除角相减。</li>
+    <li><strong>相量</strong>：有效值相量 X = A/√2∠φ，时域 φ 即相量辐角；正弦微分 → jωX，积分 → X/(jω)。</li>
+    <li><strong>复阻抗</strong>：感抗 XL = ωL、Z = jωL；容抗 XC = 1/(ωC)、ZC = −j/(ωC)（<strong>带负号</strong>）；j 使电压超前电流 90°。</li>
+    <li><strong>电压三角形</strong>：RL 串联 U = √(UR²+UL²)；RLC 串联 U = √(UR²+(UL−UC)²)。</li>
+    <li><strong>功率</strong>：有功 P = UI cosφ (W)、无功 Q = UI sinφ (var)、视在 S = UI (VA)；电感 QL>0、电容 QC<0。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第 7 章 · 谐振电路（第十次作业）</h3>
+  <ul>
+    <li><strong>单位换算</strong>：1H = 10³mH = 10⁶µH；1F = 10³mF = 10⁶µF = 10⁹nF = 10¹²pF。</li>
+    <li><strong>谐振</strong>：谐振频率 f₀（Hz）与谐振角频率 ω₀（rad/s）均带下标 0，区别于工作频率 f、ω。</li>
+    <li><strong>阻抗与导纳</strong>：Z(Ω)↔Y(S)、R↔G、X↔B，成对应关系；导纳单位西门子 S。</li>
+    <li>结合柯西/相量基础，重点掌握谐振条件及谐振时的阻抗特性。</li>
+  </ul>
+</div>
+
+<h2 class="course-section-title">章节总结（可折叠）</h2>
+<button class="expand-all" onclick="document.querySelectorAll('#folders-circuit details').forEach(function(d){d.open=!d.open})">展开 / 收起全部</button>
+
+<div id="folders-circuit">
+  <details class="folder" open>
+    <summary>第 2 章 · 等效变换 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路分析 第二章（对应第三次作业）</div>
+          <div class="doc-desc">电源等效变换：不同类/同类等效、n 个源串并联、理想与实际电源转换</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch02-hw3-equivalent-transform.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch02-hw3-equivalent-transform.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第 3 章 · 电路求解法 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路 第三章（对应第四次作业）</div>
+          <div class="doc-desc">支路电流法、回路电流法、节点电压法、网孔电流法及方程数量</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch03-hw4-circuit-analysis-methods.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch03-hw4-circuit-analysis-methods.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第 4 章 · 电路定理 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路复习 第四章 电路定理（配套第五次作业）</div>
+          <div class="doc-desc">戴维南、诺顿、最大功率传输、叠加定理</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch04-hw5-circuit-theorems.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch04-hw5-circuit-theorems.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第 5 章 · 时域与一阶动态电路 <span class="folder-count">2 份</span></summary>
+    <div class="folder-body">
+      <div class="chapter-sub">第六次作业</div>
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路复习 第五章时域（配套第六次作业）</div>
+          <div class="doc-desc">储能公式、换路定则</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch05-hw6-time-domain-basics.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch05-hw6-time-domain-basics.pdf" download>下载</a>
+        </div>
+      </div>
+      <div class="chapter-sub">第七次作业</div>
+      <div class="doc-item">
+        <div class="doc-icon">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路 第五章（对应第七次作业）</div>
+          <div class="doc-desc">换路定律、三要素法、时间常数、独立源置零、微分关系</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch05-hw7-first-order-circuit.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch05-hw7-first-order-circuit.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第 6 章 · 正弦稳态电路 <span class="folder-count">2 份</span></summary>
+    <div class="folder-body">
+      <div class="chapter-sub">第八次作业</div>
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路总结（第六章正弦稳态 配套第八次作业）</div>
+          <div class="doc-desc">复数形式与运算、有效值相量、正弦微分与积分相量</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch06-hw8-sinusoidal-steady-state.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch06-hw8-sinusoidal-steady-state.pdf" download>下载</a>
+        </div>
+      </div>
+      <div class="chapter-sub">第九次作业</div>
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路进行汇总（第六章 配套第九次作业）</div>
+          <div class="doc-desc">相位关系、感抗容抗、复阻抗、电压三角形、有功/无功/视在功率</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch06-hw9-sinusoidal-summary.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch06-hw9-sinusoidal-summary.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第 7 章 · 谐振电路 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路章节总结（第七章 配套第十次作业）</div>
+          <div class="doc-desc">单位换算、谐振频率与角频率、阻抗与导纳</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/ch07-hw10-resonance.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/ch07-hw10-resonance.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>学习通作业原题与解析（全部） <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="tip-bar">这份 PDF 按"第三次作业……第十次作业"组织，含每题答案与解析，可与上方各章总结对照复习。</div>
+      <div class="doc-item">
+        <div class="doc-icon">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">电路学习通习题（原题 + 解析）</div>
+          <div class="doc-desc">74 页 · 覆盖第 3–10 次作业的选择题原题、答案与逐题解析</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/circuit/all-homeworks-questions.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/circuit/all-homeworks-questions.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<p style="margin-top:30px;"><a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a></p>

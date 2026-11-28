@@ -1,0 +1,132 @@
+---
+layout: page
+title: "线性代数"
+description: "线性代数课程 · 章节总结与作业资料"
+header-img: "img/home-bg.jpg"
+in-course-nav: true
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/css/courses.css">
+
+<div class="course-header">
+  <h1>线性代数 · 课程资料</h1>
+  <p class="course-desc">
+    按作业次数整理的 3 份章节总结 + 1 份学习通全部作业原题与解析，聚焦"线性相关性、向量组的秩、方程组求解"这条主线。
+  </p>
+  <a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a>
+  <div class="course-meta-bar">
+    <span class="meta-chip">章节总结 <b>3</b> 份</span>
+    <span class="meta-chip">作业原题 <b>1</b> 份</span>
+    <span class="meta-chip">覆盖第 <b>5–7</b> 次作业</span>
+  </div>
+</div>
+
+<h2 class="course-section-title">知识点总结</h2>
+
+<div class="summary-card">
+  <h3>第五次作业 · 线性相关性与方程组解的判定</h3>
+  <ul>
+    <li><strong>整体与部分</strong>：部分相关 ⇒ 整体相关；整体无关 ⇒ 部分无关；整体相关 ⇒ 至少有一个向量可由其余向量表示；含零向量的向量组必相关。</li>
+    <li><strong>线性无关充要条件</strong>：任意向量都不能由其余向量线性表示；或 k₁α₁+…+kₛαₛ=0 只有 k 全为 0。</li>
+    <li><strong>AX=b 解的判定</strong>：<span class="formula">r(A) &lt; r(A|b) 无解；r(A)=r(A|b)=n 唯一解；r(A)=r(A|b)&lt;n 无穷多解</span>。</li>
+    <li><strong>AX=0 解的判定</strong>：r(A) &lt; n 有非零解，r(A) = n 只有零解。</li>
+    <li><strong>解的关系</strong>：η 为 AX=0 的解、ξ 为 AX=b 的解，则 η+ξ 是 AX=b 的解；两个非齐次解相减才是齐次解。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>第六次作业 · 向量组的秩与极大无关组</h3>
+  <ul>
+    <li><strong>相关判定</strong>：向量个数大于秩、或向量个数大于维数 ⇒ 必线性相关；|A|=0 ⇔ 线性相关。</li>
+    <li><strong>极大线性无关组</strong>：整体向量可由极大无关组表示；找极大无关组时避开已知的线性相关组合（如 α₅=α₁+α₃、α₂=3α₄）。</li>
+    <li><strong>范德蒙行列式</strong>：<span class="formula">Vn = ∏(xⱼ − xᵢ) (1≤i&lt;j≤n)</span>，x 互不相等时行列式不为 0。</li>
+    <li><strong>AX=b 与 AX=0</strong>：AX=b 无穷多解 ⇒ AX=0 有非零解（反之不成立）；初等矩阵 |A|≠0 可逆，方程解存在且唯一。</li>
+    <li><strong>通解结构</strong>：通解 = 齐次通解 + 特解；已知 AX=b 的两个解，其差为 AX=0 的解、其平均可作特解。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>最后一次作业 · 解空间与基础解系</h3>
+  <ul>
+    <li><strong>解空间维数</strong>：<span class="formula">dim N(A) = n − r(A)</span>，即基础解系所含向量个数。</li>
+    <li><strong>基础解系</strong>：n 为未知数个数，R(A) 为系数矩阵的秩，n−R 给出基础解系中向量个数；基础解系可任意线性组合。</li>
+    <li><strong>非齐次通解</strong>：通解 = 特解 + c·齐次解；非齐次方程的解相减得到齐次解。</li>
+    <li>给出方程组时优先写出系数矩阵 A；齐次方程用 A，非齐次方程要建增广矩阵 (A|b)。</li>
+  </ul>
+</div>
+
+<h2 class="course-section-title">章节总结（可折叠）</h2>
+<button class="expand-all" onclick="document.querySelectorAll('#folders-la details').forEach(function(d){d.open=!d.open})">展开 / 收起全部</button>
+
+<div id="folders-la">
+  <details class="folder" open>
+    <summary>第五次作业 · 线性相关性与方程组 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">线代（第五次作业）</div>
+          <div class="doc-desc">整体/部分线性相关性、线性表示、AX=b 与 AX=0 解的判定</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/hw5-linear-correlation.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/hw5-linear-correlation.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>第六次作业 · 向量组的秩 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">线代（第六次作业）</div>
+          <div class="doc-desc">充要条件、极大无关组、范德蒙行列式、通解与特解关系</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/hw6-vector-rank.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/hw6-vector-rank.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>最后一次作业 · 解空间与基础解系 <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">线代（最后一次作业）</div>
+          <div class="doc-desc">解空间维数 n−r、基础解系、非齐次通解</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/hw7-solution-space.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/hw7-solution-space.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>学习通作业原题与解析（全部） <span class="folder-count">1 份</span></summary>
+    <div class="folder-body">
+      <div class="tip-bar">这份 PDF 从"第五次作业"起按次组织，含每题解析与答案，可与上方总结对照复习。</div>
+      <div class="doc-item">
+        <div class="doc-icon">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">线代复习（学习通 · 原题 + 解析）</div>
+          <div class="doc-desc">59 页 · 选择题原题、逐题解析与答案</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/all-homeworks-questions.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/linear-algebra/all-homeworks-questions.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<p style="margin-top:30px;"><a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a></p>

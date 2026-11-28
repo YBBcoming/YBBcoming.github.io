@@ -1,25 +1,72 @@
 ---
 layout: page
-description: "「离开世界之前 一切都是过程」"
+description: "课程实验与学习资料 · 电路分析 / 线性代数 / 复变函数 / 单片机"
 ---
 
+<link rel="stylesheet" href="{{ site.baseurl }}/css/courses.css">
+
+<div class="course-hero">
+  <h1>课程实验与学习资料</h1>
+  <p class="lead">
+    从下方表格选择课程进入，按章节查看知识点总结，并下载对应的作业原题、解析与复习资料。<br>
+    所有 PDF 原件均已保留，按课程分类收纳，可在线打开或下载到本地。
+  </p>
+</div>
+
+<h2 class="course-section-title">选择课程</h2>
+<div class="course-table-wrap">
+  <table class="course-table">
+    <thead>
+      <tr>
+        <th style="width:22%">课程</th>
+        <th>学习内容</th>
+        <th style="width:18%">入口</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="course-name">电路分析</td>
+        <td>等效变换、电路求解法、电路定理、一阶动态电路、正弦稳态、谐振电路</td>
+        <td><a class="entry-link" href="{{ site.baseurl }}/courses/circuit/">进入电路分析 →</a></td>
+      </tr>
+      <tr>
+        <td class="course-name">线性代数</td>
+        <td>线性相关与表示、向量组的秩、齐次/非齐次方程组、解空间与基础解系</td>
+        <td><a class="entry-link" href="{{ site.baseurl }}/courses/linear-algebra/">进入线性代数 →</a></td>
+      </tr>
+      <tr>
+        <td class="course-name">复变函数</td>
+        <td>解析与奇点、柯西积分公式、复合回路定理、复数项级数</td>
+        <td><a class="entry-link" href="{{ site.baseurl }}/courses/complex-analysis/">进入复变函数 →</a></td>
+      </tr>
+      <tr>
+        <td class="course-name">单片机</td>
+        <td>独立按键与矩阵按键、共阳极数码管、动态显示与译码器驱动</td>
+        <td><a class="entry-link" href="{{ site.baseurl }}/courses/mcu/">进入单片机 →</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="course-section-title">使用说明</h2>
+<ul class="course-notes">
+  <li>每门课程页面顶部是<strong>知识点总结</strong>，按作业/章节编号组织，方便期末快速复习。</li>
+  <li>资料清单采用<strong>可折叠分组</strong>：点击分组标题展开或收起，资料多时也不会一屏堆满。</li>
+  <li>每份资料提供<strong>在线打开</strong>和<strong>下载</strong>两个按钮，PDF 原件完整保留在站点中。</li>
+  <li>总结与作业原题按<strong>作业次数一一对应</strong>，可对照复习：先看总结掌握要点，再做原题巩固。</li>
+</ul>
+
+<hr style="margin:40px 0 30px;border:0;border-top:1px solid #e8ecf1;">
+
+<h2 class="course-section-title">博客文章</h2>
 {% for post in paginator.posts %}
 <div class="post-preview">
     <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
+        <h2 class="post-title">{{ post.title }}</h2>
+        {% if post.subtitle %}<h3 class="post-subtitle">{{ post.subtitle }}</h3>{% endif %}
         <div class="post-content-preview">
-            {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate:300 }}
-            {% else %}
-                {{ post.content | strip_html | truncate:200 }}
-            {% endif %}
+            {% if post.lang == 'en' %}{{ post.content | strip_html | truncate:300 }}
+            {% else %}{{ post.content | strip_html | truncate:200 }}{% endif %}
         </div>
     </a>
     <p class="post-meta">
@@ -29,18 +76,13 @@ description: "「离开世界之前 一切都是过程」"
 <hr>
 {% endfor %}
 
-<!-- Pager -->
 {% if paginator.total_pages > 1 %}
 <ul class="pager">
     {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
+    <li class="previous"><a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a></li>
     {% endif %}
     {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
+    <li class="next"><a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a></li>
     {% endif %}
 </ul>
 {% endif %}
