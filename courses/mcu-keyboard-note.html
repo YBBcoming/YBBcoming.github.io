@@ -161,3 +161,213 @@ void main()
 <blockquote><strong>下一步衔接</strong>：P8《中断系统与外部中断应用》将把本课"主循环里轮询扫描"的方式，升级为"定时中断里扫描"，解决主循环被阻塞时按键失灵的问题。</blockquote>
 
 </div>
+
+<h2 class="course-section-title" id="kbd-demo-title">动态交互演示 · 亲手"扫描"一次矩阵键盘</h2>
+
+<div class="kbd-demo" id="kbdDemo">
+  <div class="kbd-toolbar">
+    <button id="kbdPlay">⏸ 暂停扫描</button>
+    <label>扫描速度 <input type="range" id="kbdSpeed" min="300" max="2000" step="100" value="800"> <span id="kbdSpeedVal">800ms/行</span></label>
+    <button id="kbdReset">重置</button>
+  </div>
+  <div class="kbd-main">
+    <div class="kbd-left">
+      <div class="kbd-caption">① 4×4 矩阵键盘（按住 = 按下按键）</div>
+      <div class="kbd-grid"></div>
+      <div class="kbd-caption kbd-tip">按下鼠标左键/手指触摸即"按下按键"，松开即"松手"。行线电平由扫描程序控制，列线电平实时反映通断。</div>
+    </div>
+    <div class="kbd-right">
+      <div class="kbd-caption">② 行线输出电平（Rx = 0 为激活）</div>
+      <div class="kbd-io" id="kbdRows"></div>
+      <div class="kbd-caption">③ 列线读取电平（Cx == 0 表示该列有键按下）</div>
+      <div class="kbd-io" id="kbdCols"></div>
+      <div class="kbd-status" id="kbdStatus">程序正在逐行扫描…等待按键按下</div>
+      <div class="kbd-caption">④ 数码管第一位（松手后显示键值）</div>
+      <canvas id="kbdSeg" width="150" height="230"></canvas>
+    </div>
+  </div>
+  <div class="kbd-caption" style="margin-top:12px">⑤ 正在执行的代码（高亮行 = 当前扫描状态）</div>
+  <pre class="kbd-code" id="kbdCode"></pre>
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('kbdDemo');
+  if(!root || root.dataset.init) return; root.dataset.init='1';
+  var HEX='0123456789ABCDEF';
+  var PRESSED=null, ACTIVE=0, SCANNING=true, DETECTED=false, KEYNUM=0, DISP=-1, speedMs=800, timer=null;
+
+  /* ---------- 构建按键网格 ---------- */
+  var grid = root.querySelector('.kbd-grid');
+  var keyBtns = [];
+  for(var r=0;r<4;r++) for(var c=0;c<4;c++){
+    var b=document.createElement('button');
+    b.className='kbd-key'; b.dataset.r=r; b.dataset.c=c;
+    b.innerHTML='<span class="kbd-hex">'+HEX[r*4+c]+'</span><span class="kbd-sub">S'+(r*4+c+4)+' · R'+(r+1)+'C'+(c+1)+'</span>';
+    grid.appendChild(b); keyBtns.push(b);
+    b.addEventListener('pointerdown', function(e){ e.preventDefault(); pressKey(this); });
+    b.addEventListener('pointerup',   function(){ releaseKey(this); });
+    b.addEventListener('pointerleave',function(){ if(PRESSED===this) releaseKey(this); });
+    b.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+  function pressKey(btn){ PRESSED=btn; render(); }
+  function releaseKey(btn){
+    if(PRESSED!==btn) return;
+    if(DETECTED){
+      DISP=KEYNUM; drawSeg(DISP);
+      setStatus('✔ 按键松开 → 执行 DisplayKeyNum(SMG_duanma['+HEX[KEYNUM]+'])，数码管第一位显示 '+HEX[KEYNUM], 'ok');
+    } else {
+      setStatus('按键松开了，但扫描还没轮到它所在的行——实际电路扫描很快，一般都能捕捉到。', 'warn');
+    }
+    DETECTED=false; PRESSED=null; render();
+  }
+
+  /* ---------- 行/列电平指示灯 ---------- */
+  var rowsBox=root.querySelector('#kbdRows'), colsBox=root.querySelector('#kbdCols');
+  for(var i=0;i<4;i++){
+    var rd=document.createElement('span'); rd.className='io-chip'; rd.id='kbdR'+i; rowsBox.appendChild(rd);
+    var cd=document.createElement('span'); cd.className='io-chip'; cd.id='kbdC'+i; colsBox.appendChild(cd);
+  }
+
+  /* ---------- 代码高亮 ---------- */
+  var codeEl=root.querySelector('#kbdCode');
+  var lineEls=[];
+  var codeLines=[];
+  for(var rr=0;rr<4;rr++){
+    codeLines.push({t:'R'+(rr+1)+' = 0;  R'+(((rr+1)%4)+1)+' = R'+(((rr+2)%4)+1)+' = R'+(((rr+3)%4)+1)+' = 1;  C1 = C2 = C3 = C4 = 1;   // 激活第'+(rr+1)+'行', kind:'row', row:rr});
+    for(var cc=0;cc<4;cc++){
+      var prefix = cc===0 ? 'if' : 'else if';
+      codeLines.push({t:prefix+'(C'+(cc+1)+' == 0){ while(C'+(cc+1)+' == 0); key_num = '+HEX[rr*4+cc]+'; DisplayKeyNum(SMG_duanma['+HEX[rr*4+cc]+']); }', kind:'if', row:rr, col:cc});
+    }
+    codeLines.push({t:'', kind:'blank'});
+  }
+  codeLines.forEach(function(ln){
+    var el=document.createElement('div'); el.textContent=ln.t||' ';
+    if(ln.kind==='row') el.classList.add('kl-row');
+    el.dataset.row = ln.row!==undefined?ln.row:''; el.dataset.col = ln.col!==undefined?ln.col:'';
+    codeEl.appendChild(el); lineEls.push(el);
+  });
+
+  function setStatus(msg, cls){
+    var s=root.querySelector('#kbdStatus');
+    s.textContent=msg; s.className='kbd-status '+(cls||'');
+  }
+
+  /* ---------- 数码管绘制（共阳段码直观呈现） ---------- */
+  var seg=document.getElementById('kbdSeg'), ctx=seg.getContext('2d');
+  var MAP={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg','A':'abcefg','B':'cdefg','C':'adef','D':'bcdeg','E':'adefg','F':'aefg'};
+  function segLine(a,b,c,d,w){ ctx.lineWidth=w; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(c,d); ctx.stroke(); }
+  function drawSeg(v){
+    ctx.clearRect(0,0,150,230);
+    ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,150,230);
+    var on='#ff453a', off='rgba(255,69,58,0.10)';
+    var lit = v>=0 ? MAP[HEX[v]] : 'g';
+    ctx.font='11px sans-serif'; ctx.fillStyle='#64748b';
+    ctx.fillText('共阳 · 段码低电平点亮', 8, 222);
+    function S(name, fn){ ctx.strokeStyle = lit.indexOf(name)>=0 ? on : off; fn(); }
+    S('a', function(){ segLine(30,20,120,20,12); });
+    S('b', function(){ segLine(126,28,126,100,12); });
+    S('c', function(){ segLine(126,128,126,200,12); });
+    S('d', function(){ segLine(30,208,120,208,12); });
+    S('e', function(){ segLine(24,128,24,200,12); });
+    S('f', function(){ segLine(24,28,24,100,12); });
+    S('g', function(){ segLine(30,114,120,114,12); });
+    ctx.strokeStyle=off; segLine(138,208,138,208,10);
+  }
+
+  /* ---------- 主渲染 ---------- */
+  function render(){
+    var pr = PRESSED ? +PRESSED.dataset.r : -1, pc = PRESSED ? +PRESSED.dataset.c : -1;
+    // 行线
+    for(var r=0;r<4;r++){
+      var el=document.getElementById('kbdR'+r);
+      var lvl = (r===ACTIVE && SCANNING) ? 0 : 1;
+      el.textContent='R'+(r+1)+' = '+lvl+(r===ACTIVE&&SCANNING?'（扫描中）':'');
+      el.className='io-chip '+(r===ACTIVE&&SCANNING?'io-on':'io-off');
+    }
+    // 列线：按下且所在行被激活 → 该列被拉低为0
+    for(var c=0;c<4;c++){
+      var cel=document.getElementById('kbdC'+c);
+      var read = (pr>=0 && ACTIVE===pr && c===pc) ? 0 : 1;
+      cel.textContent='C'+(c+1)+' = '+read;
+      cel.className='io-chip '+(read===0?'io-low':'io-off');
+    }
+    // 按键外观
+    keyBtns.forEach(function(b){
+      var isPressed=(b===PRESSED), isRow=(+b.dataset.r===ACTIVE&&SCANNING);
+      b.className='kbd-key'+(isRow?' kbd-scan':'')+(isPressed?' kbd-pressed':'');
+    });
+    // 检测
+    if(PRESSED && pr===ACTIVE && !DETECTED){
+      DETECTED=true; KEYNUM=pr*4+pc;
+      setStatus('⚡ 检测到按键！if(C'+(pc+1)+' == 0) 成立 → key_num = '+HEX[KEYNUM]+'；正在执行 while(C'+(pc+1)+' == 0) 等待松手…（按住别松）','hot');
+    }
+    // 代码高亮
+    lineEls.forEach(function(el){
+      el.classList.remove('hl');
+      if(+el.dataset.row===ACTIVE && el.classList.contains('kl-row')) el.classList.add('hl');
+      if(DETECTED && +el.dataset.row===pr && +el.dataset.col===pc) el.classList.add('hl');
+    });
+    if(!SCANNING){ setStatus('⏸ 扫描已暂停——点击「开始扫描」继续', ''); }
+  }
+
+  function tick(){
+    if(DETECTED || !SCANNING){ render(); return; }   // while(Cx==0) 阻塞：行停住等松手
+    ACTIVE=(ACTIVE+1)%4;
+    render();
+  }
+  function startTimer(){ clearInterval(timer); timer=setInterval(tick, speedMs); }
+
+  /* ---------- 控件 ---------- */
+  var playBtn=document.getElementById('kbdPlay');
+  playBtn.addEventListener('click', function(){
+    SCANNING=!SCANNING;
+    playBtn.textContent = SCANNING ? '⏸ 暂停扫描' : '▶ 开始扫描';
+    render();
+  });
+  var speed=document.getElementById('kbdSpeed');
+  speed.addEventListener('input', function(){
+    speedMs=+this.value;
+    document.getElementById('kbdSpeedVal').textContent=speedMs+'ms/行';
+    startTimer();
+  });
+  document.getElementById('kbdReset').addEventListener('click', function(){
+    PRESSED=null; ACTIVE=0; DETECTED=false; KEYNUM=0; DISP=-1;
+    drawSeg(-1); setStatus('已重置：程序正在逐行扫描…等待按键按下');
+    render();
+  });
+
+  startTimer(); drawSeg(-1); render();
+})();
+</script>
+
+<style>
+.kbd-demo { background:#fff; border:1px solid #d1d5db; border-radius:12px; padding:16px; }
+.kbd-toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px; }
+.kbd-toolbar button { background:#1a73c7; color:#fff; border:none; padding:7px 16px; border-radius:8px; cursor:pointer; font-size:14px; }
+.kbd-toolbar label { font-size:13px; color:#374151; }
+.kbd-toolbar input[type=range] { vertical-align:middle; width:160px; accent-color:#1a73c7; }
+.kbd-main { display:flex; flex-wrap:wrap; gap:20px; }
+.kbd-left, .kbd-right { flex:1; min-width:300px; }
+.kbd-caption { font-size:13px; color:#6b7280; margin:6px 0 8px; font-weight:600; }
+.kbd-tip { font-weight:400; color:#9ca3af; }
+.kbd-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:340px; }
+.kbd-key { border:2px solid #cbd5e1; background:#f8fafc; border-radius:10px; padding:10px 4px 8px; cursor:pointer; text-align:center; transition:all .15s; user-select:none; -webkit-user-select:none; touch-action:none; }
+.kbd-key .kbd-hex { display:block; font-size:22px; font-weight:700; color:#0f172a; font-family:monospace; }
+.kbd-key .kbd-sub { display:block; font-size:10px; color:#94a3b8; margin-top:2px; }
+.kbd-key.kbd-scan { border-color:#1a73c7; background:#eff6ff; }
+.kbd-key.kbd-pressed { border-color:#dc2626; background:#fee2e2; transform:scale(0.95); }
+.kbd-key.kbd-pressed .kbd-hex { color:#dc2626; }
+.kbd-io { display:flex; flex-wrap:wrap; gap:8px; }
+.io-chip { font-family:monospace; font-size:13px; padding:5px 12px; border-radius:6px; border:1px solid #d1d5db; background:#f8fafc; color:#64748b; }
+.io-chip.io-on { background:#fee2e2; border-color:#dc2626; color:#dc2626; font-weight:700; }
+.io-chip.io-low { background:#fee2e2; border-color:#dc2626; color:#dc2626; font-weight:700; }
+.kbd-status { margin:12px 0; padding:10px 14px; border-radius:8px; background:#f0f7ff; border-left:4px solid #1a73c7; font-size:14px; color:#1e3a5f; min-height:20px; }
+.kbd-status.hot { background:#fef3c7; border-left-color:#d97706; color:#92400e; font-weight:600; }
+.kbd-status.ok { background:#dcfce7; border-left-color:#16a34a; color:#166534; font-weight:600; }
+.kbd-status.warn { background:#f3f4f6; border-left-color:#9ca3af; color:#4b5563; }
+#kbdSeg { display:block; border-radius:10px; }
+.kbd-code { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:12.5px; line-height:1.7; margin-top:4px; }
+.kbd-code .kl-row { color:#93c5fd; }
+.kbd-code .hl { background:rgba(251,191,36,0.25); color:#fde047; border-radius:3px; display:block; }
+</style>
