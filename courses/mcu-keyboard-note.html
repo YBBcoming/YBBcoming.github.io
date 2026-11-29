@@ -1,0 +1,163 @@
+---
+layout: page
+title: "单片机 · 矩阵键盘笔记"
+description: "P7 矩阵键盘的扫描原理与基本应用 · 视频学习总结"
+header-img: "img/home-bg.jpg"
+in-course-nav: true
+hide-from-nav: true
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/css/courses.css">
+<style>
+  .note-body img { max-width:100%; border:1px solid #d1d5db; border-radius:8px; margin:10px 0; display:block; }
+  .note-body h2 { border-left:5px solid #1a73c7; padding-left:12px; margin-top:36px; }
+  .note-body pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; }
+  .note-body code { background:#f3f4f6; padding:2px 5px; border-radius:4px; font-size:0.92em; }
+  .note-body pre code { background:none; color:inherit; }
+  .note-body blockquote { background:#f0f7ff; border-left:4px solid #1a73c7; margin:0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  .note-body table { border-collapse:collapse; width:100%; margin:12px 0; }
+  .note-body th, .note-body td { border:1px solid #d1d5db; padding:8px 12px; }
+  .note-body th { background:#1a73c7; color:#fff; }
+  .note-body tr:nth-child(even) { background:#f9fafb; }
+</style>
+
+<div class="course-header">
+  <h1>矩阵键盘的扫描原理与基本应用</h1>
+  <p class="course-desc">
+    视频学习总结 ·【小蜜蜂笔记】蓝桥杯单片机教程 · 基础技能07（P7）｜主讲：欧浩源｜时长约 25 分钟｜平台：CT107D
+  </p>
+  <a class="back-link" href="{{ site.baseurl }}/courses/mcu/">← 返回单片机课程页</a>
+</div>
+
+<div class="note-body">
+
+<h2>一、本单元训练目标</h2>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/01-单元训练目标.jpg" alt="单元训练目标">
+<ul>
+  <li>在 CT107D 平台上，<strong>将 J5 处的跳帽接到 1～2 引脚</strong>，使按键 <strong>S4～S19</strong> 组成 <strong>4×4 矩阵键盘</strong>；</li>
+  <li>扫描按键的过程中，发现有按键触发信号后（<strong>不做去抖动</strong>），<strong>待按键松开后</strong>，在数码管的第一位显示相应数字：从左至右、从上倒下，依次显示 <strong>0～F</strong>；</li>
+  <li>训练重点：① 矩阵键盘的<strong>扫描方式与程序设计思路</strong>；② <strong>键码的识别</strong>与基本处理。</li>
+</ul>
+<blockquote>⚠️ 电路变化提示（视频特别强调）：对于 <strong>IAP15F2K61S2</strong> 单片机，列线接法有差异——<strong>P37→P44，P36→P42</strong>，即 C1 用 P4.4、C2 用 P4.2 控制，写代码时需用 <code>sfr P4 = 0xC0;</code> 扩展访问 P4 口。</blockquote>
+
+<h2>二、独立按键 vs 矩阵键盘——为什么要"扫描"</h2>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/02-矩阵键盘布局与按键电路对比.jpg" alt="矩阵键盘布局与按键电路对比">
+<p>两者最关键的区别在按键的"另一端"接什么：</p>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/03-独立按键与矩阵按键的区别.jpg" alt="独立按键与矩阵按键的区别">
+<table>
+  <tr><th>对比项</th><th>独立按键</th><th>矩阵按键</th></tr>
+  <tr><td>一端接法</td><td>接 <strong>GND</strong>（接地）</td><td>接 <strong>另一个 I/O 口</strong>（列线）</td></tr>
+  <tr><td>占用 I/O 数</td><td>1 个按键占 1 个 I/O</td><td>16 个按键只需 <strong>8 个 I/O</strong></td></tr>
+  <tr><td>电平判断</td><td>按下 → 引脚被<strong>拉低为 0</strong></td><td>按下 → 引脚电平 = 对端 I/O 的电平</td></tr>
+  <tr><td>适用场景</td><td>按键少（如 S4~S7）</td><td>按键多，节省 I/O 资源</td></tr>
+</table>
+<p>矩阵键盘把 16 个按键放在 <strong>4 条行线（R1~R4）× 4 条列线（C1~C4）</strong> 的交叉点上，按键按下时把对应的行、列导通——这是"扫描"思想的硬件基础。</p>
+
+<h2>三、扫描原理：逐行扫描法</h2>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/04-扫描思想文字讲解.jpg" alt="扫描思想文字讲解">
+<p>扫描思想：<strong>"逐行拉低、读列判断"</strong>。以扫描第一行为例：</p>
+<pre><code>// row 1：把第一行拉低，其余行、所有列全部置高
+R1 = 0;
+R2 = R3 = R4 = 1;
+C1 = C2 = C3 = C4 = 1;</code></pre>
+<ul>
+  <li>行线是<strong>输出控制</strong>端，列线相当于接了 VCC（上拉为高电平 1）；</li>
+  <li>当<strong>第一行的某个键被按下</strong>时，该键所在列线会被行线的低电平<strong>拉低为 0</strong>；</li>
+  <li>判断某列是否 <code>== 0</code>，就知道是哪个键被按下（例如 <code>C1 == 0</code> → 第 1 行第 1 列）；</li>
+  <li>同样的结构依次对 R2、R3、R4 各写一遍，就完成 16 个键的完整扫描。</li>
+</ul>
+<pre><code>时间轴 →   T1      T2      T3      T4
+行1:      ──0───── 1 ───── 1 ───── 1 ──
+行2:      ──1───── 0 ───── 1 ───── 1 ──
+行3:      ──1───── 1 ───── 0 ───── 1 ──
+行4:      ──1───── 1 ───── 1 ───── 0 ──
+列检测:   每激活一行，读一次 C1~C4</code></pre>
+<blockquote>核心口诀：<strong>行给信号，列收信号</strong>；"行号 + 列号"组合即可唯一确定一个按键。</blockquote>
+
+<h2>四、程序实现（Keil 代码）</h2>
+<h3>1. 引脚定义与 573 锁存器选择</h3>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/05-代码-引脚定义与锁存器选择.jpg" alt="引脚定义与锁存器选择">
+<pre><code>#include "reg52.h"
+
+sbit R1 = P3^0;    // 行线1
+sbit R2 = P3^1;    // 行线2
+sbit R3 = P3^2;    // 行线3
+sbit R4 = P3^3;    // 行线4
+
+void SelectHC573(unsigned char channel)   // 选择锁存器
+{
+    switch(channel)
+    {
+        case 4:  P2 = (P2 &amp; 0x1f) | 0x80;  break;  // Y4 → LED
+        case 5:  P2 = (P2 &amp; 0x1f) | 0xa0;  break;  // Y5 → 蜂鸣器/继电器
+        case 6:  P2 = (P2 &amp; 0x1f) | 0xc0;  break;  // Y6 → 数码管位选
+        case 7:  P2 = (P2 &amp; 0x1f) | 0xe0;  break;  // Y7 → 数码管段选
+    }
+}</code></pre>
+<h3>2. 显示函数与主函数框架</h3>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/07-代码-显示函数与主函数.jpg" alt="显示函数与主函数">
+<pre><code>void DisplayKeyNum(unsigned char value)   // 在数码管第1位显示键值
+{
+    SelectHC573(6);  P0 = 0x01;           // 位选：第1个数码管
+    SelectHC573(7);  P0 = value;          // 段选：显示键值
+}
+
+void ScanKeysMulti()   // 矩阵键盘扫描
+{
+    ...
+}
+
+void main()
+{
+    while(1)
+    {
+        ...
+    }
+}</code></pre>
+<h3>3. 逐行扫描核心代码</h3>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/06-代码-逐行扫描核心.jpg" alt="逐行扫描核心">
+<pre><code>void ScanKeysMulti()
+{
+    R1 = 0;  R2 = R3 = R4 = 1;  C1 = C2 = C3 = C4 = 1;   // 激活第1行
+    if(C1 == 0)              // 第1行第1列被按下
+    {
+        while(C1 == 0);      // 等待按键松开（本课不做去抖动）
+        key_num = 0;
+        DisplayKeyNum(SMG_duanma[key_num]);   // 显示 0
+    }
+    else if(C2 == 0)
+    {
+        while(C2 == 0);
+        key_num = 1;
+        DisplayKeyNum(SMG_duanma[key_num]);   // 显示 1
+    }
+    else if(C3 == 0)  ...    // C3、C4 同理
+}</code></pre>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/08-代码-编译通过与完整扫描.jpg" alt="编译通过与完整扫描">
+<p>完整扫描代码的后半段（第 2~4 行）结构与第一行完全相同，只是把拉低的行换成 <code>R2</code>/<code>R3</code>/<code>R4</code>，键码依次为 4~7、8~11、12~15。</p>
+<blockquote>键码编号规则：<strong>从左至右、从上至下依次为 0~F</strong>（16 个键对应段码表 <code>SMG_duanma[16]</code>，共阳数码管低电平点亮，如 <code>0xC0</code> 显示 0、<code>0x8E</code> 显示 F）。</blockquote>
+
+<h2>五、实验板运行现象</h2>
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/09-实验板演示-按键扫描.jpg" alt="实验板演示-按键扫描">
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/10-实验板演示-数码管显示键值.jpg" alt="实验板演示-数码管显示键值">
+<img src="{{ site.baseurl }}/assets/img/mcu-notes/11-实验板演示-松手后显示.jpg" alt="实验板演示-松手后显示">
+<ol>
+  <li>手指按下矩阵键盘任意按键（如左上角 S4）；</li>
+  <li><strong>按住期间</strong>数码管不变化（因为代码里 <code>while(Cx == 0)</code> 在等松手）；</li>
+  <li><strong>松开后</strong>，数码管第一位立刻显示该键对应的编号（0~F）。</li>
+</ol>
+
+<h2>六、要点回顾与易错点</h2>
+<table>
+  <tr><th>#</th><th>要点</th><th>说明</th></tr>
+  <tr><td>1</td><td><strong>J5 跳帽接 1~2</strong></td><td>不接跳帽按键就是独立按键模式，矩阵键盘不工作</td></tr>
+  <tr><td>2</td><td><strong>行输出、列检测</strong></td><td>扫描本质：轮流拉低行线，用列线电平"报告"按键位置</td></tr>
+  <tr><td>3</td><td><strong>判断低电平</strong></td><td>按下时 <code>Cx == 0</code>，千万别写成 <code>== 1</code></td></tr>
+  <tr><td>4</td><td><strong><code>while(Cx == 0)</code> 等松手</strong></td><td>本课不做去抖动，靠"松手才响应"避免重复触发；实际工程应加 10ms 延时消抖</td></tr>
+  <tr><td>5</td><td><strong>IAP15F2K61S2 的 C1/C2 引脚</strong></td><td>用 P4.4、P4.2，需 <code>sfr P4 = 0xC0;</code> 才能位寻址</td></tr>
+  <tr><td>6</td><td><strong>段码表要配共阳管</strong></td><td>CT107D 数码管为共阳，段码低电平有效</td></tr>
+  <tr><td>7</td><td>编译 2 个 WARNING</td><td>Uncalled Segment 提示，<strong>0 Error 即可下载</strong>，不影响运行</td></tr>
+</table>
+<blockquote><strong>下一步衔接</strong>：P8《中断系统与外部中断应用》将把本课"主循环里轮询扫描"的方式，升级为"定时中断里扫描"，解决主循环被阻塞时按键失灵的问题。</blockquote>
+
+</div>
