@@ -11,12 +11,12 @@ in-course-nav: true
 <div class="course-header">
   <h1>单片机 · 课程资料</h1>
   <p class="course-desc">
-    3 份同级实验资料：独立/矩阵按键、共阳极数码管动态显示、数码管驱动代码。按实验主题分组收纳，PDF 原件已保留。
+    实验与课程资料：独立/矩阵按键、共阳极数码管、定时器与计数器、PWM 脉宽调制。按主题分组收纳，PDF 原件已保留。
   </p>
   <a class="back-link" href="{{ site.baseurl }}/">← 返回课程首页</a>
   <div class="course-meta-bar">
-    <span class="meta-chip">实验资料 <b>3</b> 份</span>
-    <span class="meta-chip">主题：按键 / 数码管 / 驱动代码</span>
+    <span class="meta-chip">资料 <b>9</b> 份</span>
+    <span class="meta-chip">主题：按键 / 数码管 / 定时器 / PWM</span>
   </div>
 </div>
 
@@ -57,6 +57,37 @@ in-course-nav: true
     <li><strong>共阳极断码表</strong>：<span class="formula">0xc0,0xf9,0xa4,0xb0,0x99,0x92,0x82,0xf8,0x80,0x90,0x88,0x80,0xc6,0xc0,0x86,0x8e,0xbf,0x7f</span>（0–9 及 A–H）。</li>
     <li><strong>138 译码器</strong>：引脚输出低电平，用"与"逻辑 <code>&</code> 和"或"逻辑 <code>|</code> 组合，如 <code>P2 = (P2 &amp; 0x1f) | 0x80</code>。</li>
     <li>片选通过 case 分支（case 4/5/6/7 对应不同数码管位）实现位选。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>定时器 · 计数器</h3>
+  <ul>
+    <li>51 单片机有 <strong>T0、T1 两个 16 位计数器</strong>，计数信号来源两种：① 内部系统时钟脉冲（周期已知，可精确定时）② 外部事件信号（周期未知，适合计次）。</li>
+    <li><strong>TMOD 四种工作模式</strong>：00 = 13 位（最大 8192）；01 = 16 位定时（最大 65535）；10 = 8 位自动重装（最大 255）；11 = T0 拆成两个独立 8 位。</li>
+    <li><strong>计数初值</strong>：10ms ≈ 10000 个脉冲；500ms = 50000 个脉冲，超出 65535 需累加多次，<strong>TH0/TL0 分为高八位和低八位</strong>分别赋值。</li>
+    <li>计满后向 CPU 提出<strong>中断请求</strong>，服务函数形如 <code>ServiceTimer0() interrupt 1</code>。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>PWM 脉宽调制信号</h3>
+  <ul>
+    <li>本质：<strong>用数字输出控制模拟电路</strong>，调整周期改变频率，改变脉冲宽度（占空比）改变等效电压。</li>
+    <li><strong>占空比</strong> = 高电平在一个周期中所占的比例。</li>
+    <li>典型应用：<strong>直流电机调速、灯光亮度调节、舵机摆动</strong>；在 51 单片机中基于定时器 + 算法实现。</li>
+    <li>真题结合：蓝桥杯第 7 届风扇题，<strong>三档转速</strong>就是三档不同占空比。</li>
+  </ul>
+</div>
+
+<div class="summary-card">
+  <h3>矩阵键盘 · 补充笔记（AT89F52）</h3>
+  <ul>
+    <li>蓝桥杯单片机里<strong>没有 P3.6 和 P3.7</strong>，矩阵键盘列线更替为 <strong>P4.2 和 P4.4</strong>。</li>
+    <li>普通独立按键：引出脚实际只有两个（另外两个默认短接），按下让中间引脚短接导通，未按下右侧 IO 高电平，按下变低电平。</li>
+    <li>矩阵键盘区别：一端不一定接地，可接另一个 IO；键盘为 4×4。</li>
+    <li><strong>I²C 类比记忆</strong>：I²C 是通信协议（一套收发规则），SDA/SCL 是承载信号的两根物理导线，就像 WiFi 是协议、无线电波是载体。</li>
+    <li>扫描本质：<strong>逐行扫描、逐列读取</strong>，扫描哪一行，哪一行就是低电平；本质是代码驱动的循环。</li>
   </ul>
 </div>
 
@@ -110,6 +141,90 @@ in-course-nav: true
         <div class="doc-actions">
           <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/common-anode-code.pdf" target="_blank">打开</a>
           <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/common-anode-code.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>矩阵键盘 · 笔记与扫描代码 <span class="folder-count">2 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">矩阵功能的实现（AT89F52）</div>
+          <div class="doc-desc">键盘构造原理、P4.2/P4.4 更替、独立按键与矩阵区别、I²C 类比、逐行扫描本质</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/matrix-function-at89f52.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/matrix-function-at89f52.pdf" download>下载</a>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon code">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">矩阵扫描的实现（代码部分）</div>
+          <div class="doc-desc">逐行扫描代码模板（类比写出第 2/3/4 行）、138 译码器与 SelectHC573 锁存器</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/matrix-scan-code.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/matrix-scan-code.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>定时器 · 计数器 <span class="folder-count">2 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">P9 定时器 计数器 原理</div>
+          <div class="doc-desc">T0/T1 双 16 位计数器、两种计数信号源、TMOD 四种模式、计数初值与编程思路</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/timer-counter-theory.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/timer-counter-theory.pdf" download>下载</a>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon code">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">定时器 计数器（代码部分）</div>
+          <div class="doc-desc">Init 初始化、TMOD 配置、TH0/TL0 高低八位、500ms 定时累加实现</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/timer-counter-code.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/timer-counter-code.pdf" download>下载</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="folder">
+    <summary>PWM 脉宽调制 <span class="folder-count">2 份</span></summary>
+    <div class="folder-body">
+      <div class="doc-item">
+        <div class="doc-icon summary">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">11. PWM 脉宽调制信号</div>
+          <div class="doc-desc">PWM 原理与占空比、电机调速/灯光/舵机应用、第 7 届真题风扇三档转速</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/pwm-theory.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/pwm-theory.pdf" download>下载</a>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon code">PDF</div>
+        <div class="doc-main">
+          <div class="doc-title">PWM 控制灯光亮度（代码部分）</div>
+          <div class="doc-desc">锁存器与键盘扫描引入、sbit 定义 L1/S7、定时器服务函数 interrupt 1</div>
+        </div>
+        <div class="doc-actions">
+          <a class="doc-btn open" href="{{ site.baseurl }}/assets/pdfs/mcu/pwm-light-code.pdf" target="_blank">打开</a>
+          <a class="doc-btn download" href="{{ site.baseurl }}/assets/pdfs/mcu/pwm-light-code.pdf" download>下载</a>
         </div>
       </div>
     </div>
